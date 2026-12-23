@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>身份证正反面_A4</title>
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#192f49;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header,main{width:min(1040px,94%);margin:24px auto}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:23px;margin:0}p{margin:0;color:#536981}header div{margin-right:auto}
+button,.pick{font:inherit;color:#164e88;padding:8px 15px;background:white;border:1px solid #c5d5e4;border-radius:9px;cursor:pointer}
+button:hover,.pick:hover{border-color:#2674bc}button:disabled{opacity:.52;cursor:default}
+.pick,#go{background:#165dab;color:white;border-color:transparent}#msg{width:100%;font-size:14px;color:#884013}
+article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;display:grid;grid-template-columns:1.45fr 1fr;gap:32px;align-items:center;margin-bottom:16px}
+canvas{width:100%;height:auto;display:block;border-radius:4% / 6.25%;background:#edf2f7}
+fieldset{min-width:0;margin:0;border:0;padding:0}legend{font-size:18px;font-weight:650;padding:0}small{display:block;color:#546780;font-size:13px}
+fieldset label{display:grid;grid-template-columns:52px 1fr 45px;align-items:center;gap:8px;margin:15px 0}
+input[type=range]{width:100%;accent-color:#155fae;margin:0}output{text-align:right;font-variant-numeric:tabular-nums;color:#155fae}
+fieldset button{font-size:14px;margin-right:6px}footer{text-align:center;padding:0 16px 24px;color:#526579}
+@media screen and (max-width:730px){article{grid-template-columns:1fr;padding:16px;gap:15px}header div{width:100%}button,.pick{padding:7px 10px;font-size:14px}}
+@media print{header,footer,fieldset{display:none!important}body{background:white}main{width:210mm;margin:0;padding:53mm 0 0;display:flex;flex-direction:column;align-items:center;gap:32mm}article{display:block;width:85.6mm;height:53.98mm;padding:0;border:0;margin:0}canvas{width:85.6mm;height:53.98mm;border-radius:0;background:none}}
+section{width:100%;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#355477}select{font:inherit;border:1px solid #c5d5e4;border-radius:7px;padding:6px;background:white;color:inherit}#save{color:white;background:#155fae}</style>
+<header><div><h1>身份证正反面打印</h1><p>A4 单页 · 原尺寸 · 照片仅在本机处理</p></div>
+<label class="pick">选择两张照片<input hidden type=file accept="image/*" multiple></label>
+<button disabled id="swap">交换上下位置</button><button disabled id="go">打印</button><button disabled id="save">下载压缩 PDF</button><section><label>输出质量　<select id="mode"><option value="300">标准打印 · 300 dpi</option><option value="200">小文件 · 200 dpi</option></select></label> <span id="size" aria-live="polite"></span></section>
+<p id="msg" role="status">选择或拖入原来的两张横向照片。裁切位置按这组照片设定，请核对四边。</p></header>
+<main><article><canvas width="1370" height="864" aria-label="人像面预览"></canvas>
+<fieldset disabled><legend>人像面</legend><small>导入后自动校正偏暗照片</small>
+<label>亮度<input type="range" min="-100" max="100" value="0"><output>0</output></label><label>对比度<input type="range" min="-50" max="50" value="0"><output>0</output></label><label>阴影<input type="range" min="-100" max="100" value="0"><output>0</output></label>
+<button class="auto">自动校正</button><button class="reset">恢复原亮度</button></fieldset></article><article><canvas width="1370" height="864" aria-label="国徽面预览"></canvas>
+<fieldset disabled><legend>国徽面</legend><small>导入后自动校正偏暗照片</small>
+<label>亮度<input type="range" min="-100" max="100" value="0"><output>0</output></label><label>对比度<input type="range" min="-50" max="50" value="0"><output>0</output></label><label>阴影<input type="range" min="-100" max="100" value="0"><output>0</output></label>
+<button class="auto">自动校正</button><button class="reset">恢复原亮度</button></fieldset></article></main>
+<footer>小文件模式适合传输，打印建议使用标准模式。打印时选择 A4 纵向、实际大小（100%），关闭页眉和页脚。</footer>
+<script>
+const cards=[...document.querySelectorAll('canvas')],q=s=>document.querySelector(s),msg=q('#msg'),go=q('#go'),swap=q('#swap');
+const quad=[[118,262,1491,250,1474,1097,145,1102],[113,285,1477,261,1463,1096,156,1113]];
+function packPDF(images){
+ const parts=[],offsets=[0];let length=0;
+ function write(s){parts.push(s);length+=s.length}
+ function obj(id,body,bytes){
+ offsets[id]=length;write(id+' 0 obj\n<< '+body);
+ if(bytes){write(' /Length '+bytes.length+' >>\nstream\n');write(bytes);write('\nendstream')}
+ else write(' >>');
+ write('\nendobj\n')
+ }
+ write('%PDF-1.4\n');
+ obj(1,'/Type /Catalog /Pages 2 0 R');
+ obj(2,'/Type /Pages /Kids [3 0 R] /Count 1');
+ obj(3,'/Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /XObject << /A 5 0 R /B 6 0 R >> >> /Contents 4 0 R');
+ const pt=mm=>(mm*72/25.4).toFixed(4);
+ obj(4,'',['A','B'].map((id,i)=>'q '+pt(85.6)+' 0 0 '+pt(53.98)+' '+pt(62.2)+' '+pt(297-53-53.98-i*85.98)+' cm /'+id+' Do Q').join('\n'));
+ images.forEach(({w,h,bytes},i)=>obj(5+i,'/Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',bytes));
+ const start=length;write('xref\n0 7\n0000000000 65535 f \n');
+ offsets.slice(1).forEach(n=>write(String(n).padStart(10,'0')+' 00000 n \n'));
+ write('trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'})
+}
+function profile(dpi){return {w:Math.round(85.6*dpi/25.4),h:Math.round(53.98*dpi/25.4),quality:dpi===300?.88:.79}}
+const mode=q('#mode'),save=q('#save'),info=q('#size'),redraw=[];
+let pdf=null,timer;
+function update(){
+ clearTimeout(timer);save.disabled=true;pdf=null;info.textContent='';
+ if(go.disabled)return;
+ timer=setTimeout(()=>{
+ const {w,h,quality}=profile(+mode.value);
+ const images=[...q('main').querySelectorAll('canvas')].map(c=>{
+ const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
+ const x=tmp.getContext('2d');x.fillStyle='white';x.fillRect(0,0,w,h);x.drawImage(c,0,0);
+ const bytes=Uint8Array.from(atob(tmp.toDataURL('image/jpeg',quality).split(',')[1]),s=>s.charCodeAt(0));
+ return {w,h,bytes}
+ });
+ pdf=packPDF(images);info.textContent='每面 '+w+' × '+h+' 像素 · PDF 共 '+Math.ceil(pdf.size/1024)+' KB';save.disabled=false
+ },180)
+}
+mode.onchange=()=>{if(!go.disabled)redraw.forEach(fn=>fn())};
+save.onclick=()=>{if(!pdf)return;const link=document.createElement('a');link.download='身份证正反面_A4.pdf';const url=URL.createObjectURL(pdf);link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+
+function rectify(src,side){
+const [a,b,c,d,e,f,g,h]=quad[side],dx=c-e,dy=d-f,ex=g-e,ey=h-f,k=a-c+e-g,l=b-d+f-h,det=dx*ey-ex*dy,G=(k*ey-ex*l)/det,H=(dx*l-k*dy)/det;
+const out=cards[side],W=1370,T=864,ctx=out.getContext('2d'),im=ctx.createImageData(W,T),data=im.data;
+for(let y=0;y<T;y++)for(let x=0;x<W;x++){
+let u=x/(W-1),v=y/(T-1),z=1+G*u+H*v,X=(a+(c-a+G*c)*u+(g-a+H*g)*v)/z,Y=(b+(d-b+G*d)*u+(h-b+H*h)*v)/z,i=Math.floor(X),j=Math.floor(Y),p=4*(1706*j+i),s=X-i,t=Y-j,r=4*(y*W+x);
+for(let n=0;n<3;n++,p++)data[r+n]=(1-t)*((1-s)*src[p]+s*src[p+4])+t*((1-s)*src[p+6824]+s*src[p+6828]);
+data[r+3]=255}
+
+initTone(side,im)}
+function suggest(pixels){
+ const bins=new Uint32Array(256);let count=0;
+ for(let i=0;i<pixels.length;i+=20){
+ const v=Math.round(.299*pixels[i]+.587*pixels[i+1]+.114*pixels[i+2]);bins[v]++;count++}
+ let ref=0,n=0;while(ref<255&&(n+=bins[ref])<.7*count)ref++;
+ if(ref>=196)return [0,0,0];
+ const gamma=Math.log(205/255)/Math.log(Math.max(1,ref)/255);
+ return [Math.min(100,Math.round(-50*Math.log2(gamma))),Math.min(16,Math.round((196-ref)/6)),Math.min(24,Math.round((196-ref)/4))]
+}
+function table([light,contrast,shadows]){
+ let map=new Uint8ClampedArray(256);
+ for(let i=0;i<256;i++){
+ let x=(i/255)**(2**(-light/50));
+ x+=shadows/100*1.6*x*(1-x)**3;
+ x+=contrast/100*4*x*(1-x)*(x-.5);
+ map[i]=255*x}
+ return map
+}
+const panels=[...document.querySelectorAll('fieldset')];
+function initTone(side,original){
+ const panel=panels[side],sliders=[...panel.querySelectorAll('input')],nums=panel.querySelectorAll('output'),master=document.createElement('canvas'),ctx=master.getContext('2d'),dst=ctx.createImageData(original.width,original.height),src=original.data,d=dst.data,auto=suggest(src);
+ master.width=1370;master.height=864;
+ redraw[side]=()=>{
+ const c=cards[side],{w,h}=profile(+mode.value);c.width=w;c.height=h;
+ const view=c.getContext('2d');view.imageSmoothingQuality='high';view.drawImage(master,0,0,w,h);update()
+ };
+ function render(note){
+ const values=sliders.map((s,i)=>{nums[i].value=s.value;return +s.value}),map=table(values);
+ for(let p=0;p<src.length;p+=4){d[p]=map[src[p]];d[p+1]=map[src[p+1]];d[p+2]=map[src[p+2]];d[p+3]=255}
+ ctx.putImageData(dst,0,0);ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.roundRect(0,0,1370,864,52);ctx.fill();ctx.globalCompositeOperation='source-over';redraw[side]();
+ panel.querySelector('small').textContent=note}
+ function set(values,note){sliders.forEach((s,i)=>s.value=values[i]);render(note)}
+ panel.oninput=()=>render('手动调节 · 打印效果与预览一致');
+ panel.querySelector('.auto').onclick=()=>set(auto,auto[0]?'已自动提亮 · 可继续微调':'亮度正常 · 已保留原图色调');
+ panel.querySelector('.reset').onclick=()=>set([0,0,0],'已恢复原图色调');
+ panel.querySelector('.auto').onclick()
+}
+async function read(file){
+let img=await createImageBitmap(file);if(Math.abs(img.width/img.height-1706/1279)>.01)throw Error('请使用本次上传的两张横向原图。');
+let cv=document.createElement('canvas');cv.width=1706;cv.height=1279;let ctx=cv.getContext('2d');ctx.drawImage(img,0,0,1706,1279);img.close();let src=ctx.getImageData(0,0,1706,1279).data,red=0;
+for(let y=420;y<540;y+=3)for(let x=250;x<380;x+=3){let p=(y*1706+x)*4;if(src[p]>16 && src[p]-src[p+1]>Math.max(9,src[p]*.27) && src[p]>src[p+2]*1.25)red++}return {src,side:Number(red>350)}}
+async function loadFiles(files){
+go.disabled=swap.disabled=true;update();panels.forEach(p=>p.disabled=true);cards.forEach(c=>c.getContext('2d').clearRect(0,0,1370,864));msg.textContent='正在裁切…';
+try{if(files.length!==2)throw Error('请一次选中两张照片。');let pair=await Promise.all(Array.from(files,read));if(pair[0].side===pair[1].side)throw Error('请检查是否选中了人像面和国徽面各一张。');for(let item of pair)rectify(item.src,item.side);q('main').append(...cards.map(c=>c.parentElement));panels.forEach(p=>p.disabled=false);go.disabled=swap.disabled=false;update();msg.textContent='已排好两面。请检查下方预览，打印时选择 A4、实际大小（100%），关闭页眉和页脚。'}catch(e){msg.textContent=e.message}}
+q('input').onchange=e=>{loadFiles([...e.target.files]);e.target.value=''};swap.onclick=()=>{q('main').append(q('main').firstElementChild);update()};go.onclick=()=>window.print();window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();loadFiles(e.dataTransfer.files)}
+</script></html>
