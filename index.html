@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>身份证正反面打印 · A4</title>
+<title>身份证与银行卡打印 · A4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#182d48;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
 header,main,footer{width:min(1100px,94%);margin:22px auto}
@@ -30,11 +30,17 @@ footer a{color:#185597}footer{text-align:center;padding-bottom:16px}summary{curs
 @media print{body{background:white}header,footer,article>.row,.editor,.empty,fieldset,article:not(.ready){display:none!important}
 main{width:210mm;margin:0;padding:53mm 0 0;display:flex;flex-direction:column;align-items:center;gap:32mm}
 article,.grid,.result{display:block;width:85.6mm;height:53.98mm;border:0;padding:0;margin:0;border-radius:0}}
+.types{display:flex;gap:4px;border-radius:12px;background:#dfebf8;padding:4px}
+.types button{background:transparent;border:0;font-weight:600}
+.types button[aria-pressed=true]{background:#145cac;color:white}
+#notice{width:100%;padding:9px 13px;background:#fff3db;color:#744315;border-radius:8px}
 </style></head><body>
 <header><div><h1>身份证正反面打印</h1><p>本机处理 · 照片不上传 · A4 原尺寸</p></div>
-<button id="both">选择两张照片</button><button id="swap" disabled>交换上下位置</button><button id="clear">清空</button>
+<section class="types" role="group" aria-label="卡片类型"><button id="identity" aria-pressed="true">身份证</button><button id="bank" aria-pressed="false">银行卡</button></section>
+<button id="both">选择照片</button><button id="swap" disabled>交换上下位置</button><button id="clear">清空</button>
 <nav><select id="mode" aria-label="输出质量"><option value="300">标准打印 · 300 dpi</option><option value="200">小文件 · 200 dpi</option></select>
 <span id="size"></span><button id="go" disabled>打印</button><button id="save" class="primary" disabled>下载压缩 PDF</button></nav>
+<p id="notice" hidden>只需正面时，背面可留空。请勿将安全码（CVV/CVC）或密码印在提交给他人的材料上。</p>
 <p id="msg" role="status">可分别选择或拖入照片。批量导入按文件顺序排列，打印前请核对方向和边缘。</p></header>
 <main></main>
 <template id="side">
@@ -49,7 +55,7 @@ article,.grid,.result{display:block;width:85.6mm;height:53.98mm;border:0;padding
 <label>亮度<input type="range" min="-100" max="100" value="0"><output>0</output></label><label>对比度<input type="range" min="-50" max="50" value="0"><output>0</output></label><label>阴影<input type="range" min="-100" max="100" value="0"><output>0</output></label>
 <div class="row"><button class="auto">自动校正亮度</button><button class="reset">恢复原色</button></div></fieldset></div></div></article>
 </template>
-<footer><p><a href="https://github.com/asnfohsdgfbkxcv" target="_blank" rel="noopener noreferrer">作者主页 · @asnfohsdgfbkxcv</a>　·　v2.0.0</p>支持浏览器可解码的照片、截图和扫描图片。建议使用 JPG、PNG 或 WebP。打印选择 A4 纵向、实际大小（100%），关闭页眉页脚。</footer>
+<footer><p><a href="https://github.com/asnfohsdgfbkxcv" target="_blank" rel="noopener noreferrer">作者主页 · @asnfohsdgfbkxcv</a>　·　v2.1.0</p>支持浏览器可解码的照片、截图和扫描图片。建议使用 JPG、PNG 或 WebP。打印选择 A4 纵向、实际大小（100%），关闭页眉页脚。</footer>
 <script>
 'use strict';
 
@@ -261,7 +267,7 @@ function locate(s,auto=false){
  s.p=p&&!whole?p.map(([a,b])=>[a*(w-1)/(W-1),b*(h-1)/(H-1)]):full(w,h);
  const [a,b,c,d]=s.p;
  if(dist(a,b)+dist(c,d)<dist(a,d)+dist(b,c))turn(s,true);else sync(s);
- s.hint.textContent=(whole?'已按证件比例选取整图。':p?'已定位四角，请核对边缘。':'未确定边缘，已选整图。')+'拖动圆点调整，松开后更新预览。';
+ s.hint.textContent=(whole?'已按卡片比例选取整图。':p?'已定位四角，请核对边缘。':'未确定边缘，已选整图。')+'拖动圆点调整，松开后更新预览。';
  draw(s);rectify(s,auto)
 }
 function clearSide(s){
@@ -275,7 +281,7 @@ function mount(name){
  main.append(el);find('h2').textContent=name;
  const s={el,canvas:find('.source'),out:find('.result'),sliders:[...el.querySelectorAll('input')],nums:el.querySelectorAll('output'),hint:find('.hint')};
  find('.replace').onclick=find('.empty').onclick=()=>pick(s);
- find('.remove').onclick=()=>{epoch++;loading=false;clearSide(s);update();msg.textContent='已移除'+name};
+ find('.remove').onclick=()=>{epoch++;loading=false;clearSide(s);update();msg.textContent='已移除'+find('h2').textContent};
  find('.auto').onclick=()=>{s.values=suggest(s.base);paint(s)};
  find('.reset').onclick=()=>{s.values=[0,0,0];paint(s)};
  find('fieldset').oninput=()=>{s.values=s.sliders.map(v=>+v.value);paint(s)};
@@ -307,9 +313,31 @@ function mount(name){
 }
 
 const sides=[mount('人像面'),mount('国徽面')];
+let bankMode=false;
+function switchType(bank){
+ if(bankMode===bank)return;
+ if((loading||sides.some(s=>s.src))&&!window.confirm('切换类型将清空当前照片和调整记录，是否继续？'))return;
+ q('#clear').onclick();
+ bankMode=bank;
+ q('#identity').setAttribute('aria-pressed',String(!bank));
+ q('#bank').setAttribute('aria-pressed',String(bank));
+ q('h1').textContent=bank?'银行卡正反面打印':'身份证正反面打印';
+ q('#notice').hidden=!bank;
+ const labels=bank?['银行卡正面','银行卡背面（选填）']:['人像面','国徽面'];
+ sides.forEach((s,i)=>{s.el.querySelector('h2').textContent=labels[i]});
+ msg.textContent='可分别选择或拖入照片。批量导入按文件顺序排列，打印前请核对方向和边缘。'
+}
+q('#bank').onclick=()=>switchType(true);
+q('#identity').onclick=()=>switchType(false);
+function fileName(){
+ const type=bankMode?'银行卡':'身份证';
+ const side=sides.every(s=>s.src)?'正反面':sides[0].src?(bankMode?'正面':'人像面'):(bankMode?'背面':'国徽面');
+ return type+side+'_A4.pdf'
+}
 function pick(s){
+ const ticket=epoch;
  const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=!s;
- input.onchange=()=>load([...input.files],s);input.click()
+ input.onchange=()=>{if(ticket===epoch)load([...input.files],s)};input.click()
 }
 async function decode(file){
  const img=await createImageBitmap(file);
@@ -322,7 +350,7 @@ async function decode(file){
 }
 async function load(files,s){
  if(!files.length||files.length>2){msg.textContent='请选择一张或两张图片。';return}
- const ticket=++epoch;loading=true;update();msg.textContent='正在定位证件边缘…';
+ const ticket=++epoch;loading=true;update();msg.textContent='正在定位卡片边缘…';
  try{
  const targets=files.length===2?sides:[s||sides.find(t=>!t.src)||sides[0]];
  const sources=[];for(const f of files)sources.push(await decode(f));
@@ -342,7 +370,7 @@ q('#clear').onclick=()=>{epoch++;loading=false;sides.forEach(clearSide);main.app
 swap.onclick=()=>{main.append(main.firstElementChild);update()};
 mode.onchange=()=>sides.forEach(s=>{if(s.src)rectify(s)});
 go.onclick=()=>window.print();
-save.onclick=()=>{if(!pdf)return;const a=document.createElement('a');a.download='身份证正反面_A4.pdf';const url=URL.createObjectURL(pdf);a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+save.onclick=()=>{if(!pdf)return;const a=document.createElement('a');a.download=fileName();const url=URL.createObjectURL(pdf);a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
 window.ondragover=e=>e.preventDefault();
 window.ondrop=e=>{e.preventDefault();load([...e.dataTransfer.files])};
 window.onresize=()=>sides.forEach(s=>{if(s.src)draw(s)});
