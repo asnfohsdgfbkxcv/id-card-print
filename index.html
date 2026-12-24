@@ -1,35 +1,149 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>身份证正反面_A4</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>身份证正反面打印 · A4</title>
 <style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#182d48;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{width:min(1100px,94%);margin:22px auto}
+h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:18px}p,small,footer{color:#53657b}
+.row,header,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header>div:first-child,h2{margin-right:auto}nav{width:100%;padding-top:6px}
+button,select{font:inherit;border:1px solid #c4d2e0;background:white;color:#174876;border-radius:9px;padding:8px 13px;cursor:pointer}
+button:hover,select:hover{border-color:#2466b4;background:#eef7ff}button:disabled{opacity:.45;cursor:default}
+.primary,.primary:hover{background:#145cac;color:white;border-color:#145cac}
+#msg{width:100%;font-size:14px;color:#854816}#size{color:#345271;margin-right:auto}
+article{background:white;border:1px solid #dbe4ee;border-radius:16px;margin-bottom:18px;padding:20px}
+.grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:24px;margin-top:12px}
+.empty{width:100%;background:#f7faff;border:2px dashed #b6cce2;min-height:130px;margin-top:15px;font-size:17px}
+.stage{touch-action:none;background:#172638;padding:16px;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+.source{display:block;max-width:100%;max-height:54vh;touch-action:none;cursor:crosshair;overflow:visible;outline-offset:10px}
+.result{width:100%;display:block;border-radius:4% / 6.25%}
+fieldset{border:none;margin:0;min-width:0;padding:0}fieldset label{display:grid;grid-template-columns:50px 1fr 36px;gap:10px;margin:10px 0}
+input[type=range]{width:100%;margin:0;accent-color:#145cac}output{text-align:right;font-variant-numeric:tabular-nums}
+.tools{margin:10px 0}article button{font-size:14px;padding:6px 11px}
+[hidden]{display:none!important}.over{outline:3px solid #4788cc}
+footer a{color:#185597}footer{text-align:center;padding-bottom:16px}summary{cursor:pointer}
+@media(max-width:740px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}article{padding:12px}.row,nav{gap:7px}header>div:first-child{width:100%}button,select{font-size:14px;padding:7px 10px}}
 @page{size:A4 portrait;margin:0}
-*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#192f49;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
-header,main{width:min(1040px,94%);margin:24px auto}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:23px;margin:0}p{margin:0;color:#536981}header div{margin-right:auto}
-button,.pick{font:inherit;color:#164e88;padding:8px 15px;background:white;border:1px solid #c5d5e4;border-radius:9px;cursor:pointer}
-button:hover,.pick:hover{border-color:#2674bc}button:disabled{opacity:.52;cursor:default}
-.pick,#go{background:#165dab;color:white;border-color:transparent}#msg{width:100%;font-size:14px;color:#884013}
-article{background:white;border:1px solid #dce5ef;border-radius:16px;padding:24px;display:grid;grid-template-columns:1.45fr 1fr;gap:32px;align-items:center;margin-bottom:16px}
-canvas{width:100%;height:auto;display:block;border-radius:4% / 6.25%;background:#edf2f7}
-fieldset{min-width:0;margin:0;border:0;padding:0}legend{font-size:18px;font-weight:650;padding:0}small{display:block;color:#546780;font-size:13px}
-fieldset label{display:grid;grid-template-columns:52px 1fr 45px;align-items:center;gap:8px;margin:15px 0}
-input[type=range]{width:100%;accent-color:#155fae;margin:0}output{text-align:right;font-variant-numeric:tabular-nums;color:#155fae}
-fieldset button{font-size:14px;margin-right:6px}footer{text-align:center;padding:0 16px 24px;color:#526579}
-@media screen and (max-width:730px){article{grid-template-columns:1fr;padding:16px;gap:15px}header div{width:100%}button,.pick{padding:7px 10px;font-size:14px}}
-@media print{header,footer,fieldset{display:none!important}body{background:white}main{width:210mm;margin:0;padding:53mm 0 0;display:flex;flex-direction:column;align-items:center;gap:32mm}article{display:block;width:85.6mm;height:53.98mm;padding:0;border:0;margin:0}canvas{width:85.6mm;height:53.98mm;border-radius:0;background:none}}
-section{width:100%;display:flex;gap:16px;align-items:center;flex-wrap:wrap;color:#355477}select{font:inherit;border:1px solid #c5d5e4;border-radius:7px;padding:6px;background:white;color:inherit}#save{color:white;background:#155fae}</style>
-<header><div><h1>身份证正反面打印</h1><p>A4 单页 · 原尺寸 · 照片仅在本机处理</p></div>
-<label class="pick">选择两张照片<input hidden type=file accept="image/*" multiple></label>
-<button disabled id="swap">交换上下位置</button><button disabled id="go">打印</button><button disabled id="save">下载压缩 PDF</button><section><label>输出质量　<select id="mode"><option value="300">标准打印 · 300 dpi</option><option value="200">小文件 · 200 dpi</option></select></label> <span id="size" aria-live="polite"></span></section>
-<p id="msg" role="status">选择或拖入原来的两张横向照片。裁切位置按这组照片设定，请核对四边。</p></header>
-<main><article><canvas width="1370" height="864" aria-label="人像面预览"></canvas>
-<fieldset disabled><legend>人像面</legend><small>导入后自动校正偏暗照片</small>
+@media print{body{background:white}header,footer,article>.row,.editor,.empty,fieldset,article:not(.ready){display:none!important}
+main{width:210mm;margin:0;padding:53mm 0 0;display:flex;flex-direction:column;align-items:center;gap:32mm}
+article,.grid,.result{display:block;width:85.6mm;height:53.98mm;border:0;padding:0;margin:0;border-radius:0}}
+</style></head><body>
+<header><div><h1>身份证正反面打印</h1><p>本机处理 · 照片不上传 · A4 原尺寸</p></div>
+<button id="both">选择两张照片</button><button id="swap" disabled>交换上下位置</button><button id="clear">清空</button>
+<nav><select id="mode" aria-label="输出质量"><option value="300">标准打印 · 300 dpi</option><option value="200">小文件 · 200 dpi</option></select>
+<span id="size"></span><button id="go" disabled>打印</button><button id="save" class="primary" disabled>下载压缩 PDF</button></nav>
+<p id="msg" role="status">可分别选择或拖入照片。批量导入按文件顺序排列，打印前请核对方向和边缘。</p></header>
+<main></main>
+<template id="side">
+<article><div class="row"><h2></h2><button class="replace" hidden>替换照片</button><button class="remove" hidden>移除</button></div>
+<button class="empty">＋ 选择照片或拖到这里</button>
+<div class="grid" hidden><div class="editor">
+<div class="stage"><canvas class="source" aria-label="拖动四个角调节裁切范围"></canvas></div>
+<div class="row tools"><button class="left">向左转</button><button class="right">向右转</button><button class="detect">重新识别</button><button class="full">整张原图</button></div>
+<small class="hint"></small></div>
+<div><canvas class="result" aria-label="打印预览"></canvas>
+<fieldset><small>打印预览 · 85.60 × 53.98 mm</small>
 <label>亮度<input type="range" min="-100" max="100" value="0"><output>0</output></label><label>对比度<input type="range" min="-50" max="50" value="0"><output>0</output></label><label>阴影<input type="range" min="-100" max="100" value="0"><output>0</output></label>
-<button class="auto">自动校正</button><button class="reset">恢复原亮度</button></fieldset></article><article><canvas width="1370" height="864" aria-label="国徽面预览"></canvas>
-<fieldset disabled><legend>国徽面</legend><small>导入后自动校正偏暗照片</small>
-<label>亮度<input type="range" min="-100" max="100" value="0"><output>0</output></label><label>对比度<input type="range" min="-50" max="50" value="0"><output>0</output></label><label>阴影<input type="range" min="-100" max="100" value="0"><output>0</output></label>
-<button class="auto">自动校正</button><button class="reset">恢复原亮度</button></fieldset></article></main>
-<footer>小文件模式适合传输，打印建议使用标准模式。打印时选择 A4 纵向、实际大小（100%），关闭页眉和页脚。</footer>
+<div class="row"><button class="auto">自动校正亮度</button><button class="reset">恢复原色</button></div></fieldset></div></div></article>
+</template>
+<footer><p><a href="https://github.com/asnfohsdgfbkxcv" target="_blank" rel="noopener noreferrer">作者主页 · @asnfohsdgfbkxcv</a>　·　v2.0.0</p>支持浏览器可解码的照片、截图和扫描图片。建议使用 JPG、PNG 或 WebP。打印选择 A4 纵向、实际大小（100%），关闭页眉页脚。</footer>
 <script>
-const cards=[...document.querySelectorAll('canvas')],q=s=>document.querySelector(s),msg=q('#msg'),go=q('#go'),swap=q('#swap');
-const quad=[[118,262,1491,250,1474,1097,145,1102],[113,285,1477,261,1463,1096,156,1113]];
+'use strict';
+
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const clamp=(v,max)=>Math.max(0,Math.min(max,v));
+function valid(p){
+ return p.every(([x,y],i)=>{
+ const [a,b]=p[(i+1)%4],[c,d]=p[(i+2)%4];
+ return (a-x)*(d-y)-(b-y)*(c-x)>1
+ })
+}
+function full(w,h){return [[0,0],[w-1,0],[w-1,h-1],[0,h-1]]}
+// Vote for straight borders using the local gradient direction, then score
+// complete quadrilaterals by edge support, area and card proportions.
+function detect(data,w,h){
+ const n=w*h,g=new Float32Array(n),mag=new Float32Array(n),D=Math.ceil(Math.hypot(w,h))+2,S=2*D;
+ const acc=new Float32Array(180*S),cos=[],sin=[];
+ for(let t=0;t<180;t++){cos.push(Math.cos(t*Math.PI/180));sin.push(Math.sin(t*Math.PI/180))}
+ for(let i=0;i<n;i++)g[i]=.3*data[i*4]+.58*data[i*4+1]+.12*data[i*4+2];
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+ const i=y*w+x,dx=(g[i+1]-g[i-1])*2+g[i+1+w]+g[i+1-w]-g[i-1+w]-g[i-1-w],
+ dy=(g[i+w]-g[i-w])*2+g[i+w+1]+g[i+w-1]-g[i-w+1]-g[i-w-1];
+ const m=mag[i]=Math.hypot(dx,dy)/4;if(m<10)continue;
+ const angle=Math.round(Math.atan2(dy,dx)*180/Math.PI)+180;
+ for(let j=-8;j<=8;j++){
+ const t=(angle+j+180)%180;
+ acc[t*S+D+Math.round(x*cos[t]+y*sin[t])]+=Math.min(1,m/55)
+ }}
+ const peaks=[];
+ for(let t=0;t<180;t++)for(let r=1;r<S-1;r++){
+ const i=t*S+r,v=acc[i]+.55*(acc[i-1]+acc[i+1]);
+ if(v>Math.max(7,Math.min(w,h)*.025)&&acc[i]>=acc[i-1]&&acc[i]>=acc[i+1])
+ peaks.push({t,r:r-D,v,a:cos[t],b:sin[t]})
+ }
+ const lines=[],pairs=[],dot=(a,b)=>a.a*b.a+a.b*b.b;
+ for(const l of peaks.sort((a,b)=>b.v-a.v)){
+ if(lines.some(k=>Math.abs(dot(l,k))>.995&&Math.abs(l.r-Math.sign(dot(l,k))*k.r)<8))continue;
+ for(const k of lines)if(Math.abs(dot(k,l))>.91&&Math.abs(l.r-Math.sign(dot(l,k))*k.r)>Math.min(w,h)*.11)pairs.push([k,l]);
+ lines.push(l);if(lines.length===34)break
+ }
+ function cross(l,k){const z=l.a*k.b-l.b*k.a;return [(l.r*k.b-k.r*l.b)/z,(k.r*l.a-l.r*k.a)/z]}
+ function support([x,y],[a,b]){
+ let total=0;const len=Math.hypot(a-x,b-y);
+ for(let i=1;i<=40;i++){
+ const u=i/41;let best=0;
+ for(let j=-2;j<=2;j++){
+ const X=Math.round(x+(a-x)*u+j*(y-b)/len),Y=Math.round(y+(b-y)*u+j*(a-x)/len);
+ if(X>=0&&X<w&&Y>=0&&Y<h)best=Math.max(best,mag[Y*w+X])
+ }
+ total+=Math.min(1,best/40)
+ }return total/40
+ }
+ let best=0,result=null;
+ for(const [a,b] of pairs)for(const [c,d] of pairs){
+ if(a.t>c.t||Math.abs(dot(a,c))>.46||Math.abs(dot(b,d))>.54)continue;
+ const p=[cross(a,c),cross(b,c),cross(b,d),cross(a,d)];
+ if(p.some(([x,y])=>!(x>=-3&&y>=-3&&x<=w+2&&y<=h+2)))continue;
+ if(!valid(p))p.reverse();if(!valid(p))continue;
+ let area=0;const lengths=p.map(([x,y],i)=>{let q=p[(i+1)%4];area+=x*q[1]-y*q[0];return dist([x,y],q)});
+ area/=2*n;if(area<.024||Math.min(...lengths)<20)continue;
+ const [A,B,C,E]=lengths,R=(A+C)/(B+E),ratio=Math.max(R,1/R);
+ if(ratio<1.14||ratio>2.22||Math.max(A/C,C/A,B/E,E/B)>1.65)continue;
+ const edges=p.map((q,i)=>support(q,p[(i+1)%4]));
+ const score=(edges.reduce((s,v)=>s+v,0)/4+.45*Math.min(...edges))*area**.24*Math.exp(-2*Math.abs(Math.log(ratio/1.586))-.5*(Math.abs(dot(a,c))+Math.abs(dot(b,d))));
+ if(score>best&&Math.min(...edges)>.19){best=score;result=p}
+ }
+ if(best<.33||!result)return null;
+ // Refine each border from perpendicular gradient peaks along its length.
+ const refined=result.map(([x,y],i)=>{
+ const [u,v]=result[(i+1)%4],L=Math.hypot(u-x,v-y),a=(y-v)/L,b=(u-x)/L;
+ let count=0,sum=0,sq=0,off=0,prod=0;
+ for(let j=5;j<=95;j++){
+ const t=j/100,xx=x+(u-x)*t,yy=y+(v-y)*t;
+ let peak=0,z=0;
+ for(let k=-8;k<=8;k++){
+ const X=Math.round(xx+k*a),Y=Math.round(yy+k*b);
+ if(X<1||Y<1||X>=w-1||Y>=h-1)continue;
+ const m=mag[Y*w+X]/(1+.024*k*k);
+ if(m>peak){peak=m;z=(X-xx)*a+(Y-yy)*b}
+ }
+ if(peak>12){count++;sum+=t;sq+=t*t;off+=z;prod+=t*z}
+ }
+ const slope=count<45?0:(count*prod-sum*off)/(count*sq-sum*sum);
+ const shift=count<45?0:(off-slope*sum)/count;
+ const A=a-b*slope/L,B=b+a*slope/L;
+ return {a:A,b:B,r:A*x+B*y+shift}
+ });
+ const improved=refined.map((l,i)=>cross(refined[(i+3)%4],l));
+ if(valid(improved)&&improved.every((q,i)=>dist(q,result[i])<10))result=improved;
+ const p=result.map(([x,y])=>[clamp(x,w-1),clamp(y,h-1)]);
+ let start=0;for(let i=1;i<4;i++)if(p[i][0]+p[i][1]<p[start][0]+p[start][1])start=i;
+ return p.slice(start).concat(p.slice(0,start))
+}
+
 function packPDF(images){
  const parts=[],offsets=[0];let length=0;
  function write(s){parts.push(s);length+=s.length}
@@ -42,44 +156,16 @@ function packPDF(images){
  write('%PDF-1.4\n');
  obj(1,'/Type /Catalog /Pages 2 0 R');
  obj(2,'/Type /Pages /Kids [3 0 R] /Count 1');
- obj(3,'/Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /XObject << /A 5 0 R /B 6 0 R >> >> /Contents 4 0 R');
+ obj(3,'/Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /XObject << /A 5 0 R' + (images.length===2?' /B 6 0 R':'') + ' >> >> /Contents 4 0 R');
  const pt=mm=>(mm*72/25.4).toFixed(4);
- obj(4,'',['A','B'].map((id,i)=>'q '+pt(85.6)+' 0 0 '+pt(53.98)+' '+pt(62.2)+' '+pt(297-53-53.98-i*85.98)+' cm /'+id+' Do Q').join('\n'));
+ obj(4,'',['A','B'].slice(0,images.length).map((id,i)=>'q '+pt(85.6)+' 0 0 '+pt(53.98)+' '+pt(62.2)+' '+pt(297-53-53.98-i*85.98)+' cm /'+id+' Do Q').join('\n'));
  images.forEach(({w,h,bytes},i)=>obj(5+i,'/Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode',bytes));
- const start=length;write('xref\n0 7\n0000000000 65535 f \n');
+ const start=length;write('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
  offsets.slice(1).forEach(n=>write(String(n).padStart(10,'0')+' 00000 n \n'));
- write('trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ write('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
  return new Blob(parts,{type:'application/pdf'})
 }
 function profile(dpi){return {w:Math.round(85.6*dpi/25.4),h:Math.round(53.98*dpi/25.4),quality:dpi===300?.88:.79}}
-const mode=q('#mode'),save=q('#save'),info=q('#size'),redraw=[];
-let pdf=null,timer;
-function update(){
- clearTimeout(timer);save.disabled=true;pdf=null;info.textContent='';
- if(go.disabled)return;
- timer=setTimeout(()=>{
- const {w,h,quality}=profile(+mode.value);
- const images=[...q('main').querySelectorAll('canvas')].map(c=>{
- const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
- const x=tmp.getContext('2d');x.fillStyle='white';x.fillRect(0,0,w,h);x.drawImage(c,0,0);
- const bytes=Uint8Array.from(atob(tmp.toDataURL('image/jpeg',quality).split(',')[1]),s=>s.charCodeAt(0));
- return {w,h,bytes}
- });
- pdf=packPDF(images);info.textContent='每面 '+w+' × '+h+' 像素 · PDF 共 '+Math.ceil(pdf.size/1024)+' KB';save.disabled=false
- },180)
-}
-mode.onchange=()=>{if(!go.disabled)redraw.forEach(fn=>fn())};
-save.onclick=()=>{if(!pdf)return;const link=document.createElement('a');link.download='身份证正反面_A4.pdf';const url=URL.createObjectURL(pdf);link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
-
-function rectify(src,side){
-const [a,b,c,d,e,f,g,h]=quad[side],dx=c-e,dy=d-f,ex=g-e,ey=h-f,k=a-c+e-g,l=b-d+f-h,det=dx*ey-ex*dy,G=(k*ey-ex*l)/det,H=(dx*l-k*dy)/det;
-const out=cards[side],W=1370,T=864,ctx=out.getContext('2d'),im=ctx.createImageData(W,T),data=im.data;
-for(let y=0;y<T;y++)for(let x=0;x<W;x++){
-let u=x/(W-1),v=y/(T-1),z=1+G*u+H*v,X=(a+(c-a+G*c)*u+(g-a+H*g)*v)/z,Y=(b+(d-b+G*d)*u+(h-b+H*h)*v)/z,i=Math.floor(X),j=Math.floor(Y),p=4*(1706*j+i),s=X-i,t=Y-j,r=4*(y*W+x);
-for(let n=0;n<3;n++,p++)data[r+n]=(1-t)*((1-s)*src[p]+s*src[p+4])+t*((1-s)*src[p+6824]+s*src[p+6828]);
-data[r+3]=255}
-
-initTone(side,im)}
 function suggest(pixels){
  const bins=new Uint32Array(256);let count=0;
  for(let i=0;i<pixels.length;i+=20){
@@ -98,31 +184,166 @@ function table([light,contrast,shadows]){
  map[i]=255*x}
  return map
 }
-const panels=[...document.querySelectorAll('fieldset')];
-function initTone(side,original){
- const panel=panels[side],sliders=[...panel.querySelectorAll('input')],nums=panel.querySelectorAll('output'),master=document.createElement('canvas'),ctx=master.getContext('2d'),dst=ctx.createImageData(original.width,original.height),src=original.data,d=dst.data,auto=suggest(src);
- master.width=1370;master.height=864;
- redraw[side]=()=>{
- const c=cards[side],{w,h}=profile(+mode.value);c.width=w;c.height=h;
- const view=c.getContext('2d');view.imageSmoothingQuality='high';view.drawImage(master,0,0,w,h);update()
- };
- function render(note){
- const values=sliders.map((s,i)=>{nums[i].value=s.value;return +s.value}),map=table(values);
- for(let p=0;p<src.length;p+=4){d[p]=map[src[p]];d[p+1]=map[src[p+1]];d[p+2]=map[src[p+2]];d[p+3]=255}
- ctx.putImageData(dst,0,0);ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.roundRect(0,0,1370,864,52);ctx.fill();ctx.globalCompositeOperation='source-over';redraw[side]();
- panel.querySelector('small').textContent=note}
- function set(values,note){sliders.forEach((s,i)=>s.value=values[i]);render(note)}
- panel.oninput=()=>render('手动调节 · 打印效果与预览一致');
- panel.querySelector('.auto').onclick=()=>set(auto,auto[0]?'已自动提亮 · 可继续微调':'亮度正常 · 已保留原图色调');
- panel.querySelector('.reset').onclick=()=>set([0,0,0],'已恢复原图色调');
- panel.querySelector('.auto').onclick()
+function warp(src,width,height,points,W,T){
+const [a,b,c,d,e,f,g,h]=points.flat(),dx=c-e,dy=d-f,ex=g-e,ey=h-f,k=a-c+e-g,l=b-d+f-h,det=dx*ey-ex*dy,G=(k*ey-ex*l)/det,H=(dx*l-k*dy)/det;
+const data=new Uint8ClampedArray(W*T*4),stride=width*4;
+for(let y=0;y<T;y++)for(let x=0;x<W;x++){
+const u=x/(W-1),v=y/(T-1),z=1+G*u+H*v,X=clamp((a+(c-a+G*c)*u+(g-a+H*g)*v)/z,width-1.00001),Y=clamp((b+(d-b+G*d)*u+(h-b+H*h)*v)/z,height-1.00001);
+let i=Math.floor(X),j=Math.floor(Y),p=4*(width*j+i),s=X-i,t=Y-j,r=4*(y*W+x);
+for(let n=0;n<3;n++,p++)data[r+n]=(1-t)*((1-s)*src[p]+s*src[p+4])+t*((1-s)*src[p+stride]+s*src[p+stride+4]);
+data[r+3]=255}
+return data
 }
-async function read(file){
-let img=await createImageBitmap(file);if(Math.abs(img.width/img.height-1706/1279)>.01)throw Error('请使用本次上传的两张横向原图。');
-let cv=document.createElement('canvas');cv.width=1706;cv.height=1279;let ctx=cv.getContext('2d');ctx.drawImage(img,0,0,1706,1279);img.close();let src=ctx.getImageData(0,0,1706,1279).data,red=0;
-for(let y=420;y<540;y+=3)for(let x=250;x<380;x+=3){let p=(y*1706+x)*4;if(src[p]>16 && src[p]-src[p+1]>Math.max(9,src[p]*.27) && src[p]>src[p+2]*1.25)red++}return {src,side:Number(red>350)}}
-async function loadFiles(files){
-go.disabled=swap.disabled=true;update();panels.forEach(p=>p.disabled=true);cards.forEach(c=>c.getContext('2d').clearRect(0,0,1370,864));msg.textContent='正在裁切…';
-try{if(files.length!==2)throw Error('请一次选中两张照片。');let pair=await Promise.all(Array.from(files,read));if(pair[0].side===pair[1].side)throw Error('请检查是否选中了人像面和国徽面各一张。');for(let item of pair)rectify(item.src,item.side);q('main').append(...cards.map(c=>c.parentElement));panels.forEach(p=>p.disabled=false);go.disabled=swap.disabled=false;update();msg.textContent='已排好两面。请检查下方预览，打印时选择 A4、实际大小（100%），关闭页眉和页脚。'}catch(e){msg.textContent=e.message}}
-q('input').onchange=e=>{loadFiles([...e.target.files]);e.target.value=''};swap.onclick=()=>{q('main').append(q('main').firstElementChild);update()};go.onclick=()=>window.print();window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();loadFiles(e.dataTransfer.files)}
-</script></html>
+
+const q=s=>document.querySelector(s),main=q('main'),mode=q('#mode'),save=q('#save'),go=q('#go'),swap=q('#swap'),msg=q('#msg'),info=q('#size');
+const create=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+let timer,pdf,epoch=0,loading=false;
+function update(){
+ clearTimeout(timer);pdf=null;save.disabled=true;info.textContent='';
+ const ready=sides.filter(s=>s.src);
+ swap.disabled=ready.length!==2||loading;
+ go.disabled=!ready.length||loading||ready.some(s=>s.drag!=null);
+ if(go.disabled)return;
+ timer=setTimeout(()=>{
+ const {w,h,quality}=profile(+mode.value);
+ const images=[...main.querySelectorAll('article.ready .result')].map(c=>{
+ const tmp=create(w,h),x=tmp.getContext('2d');x.fillStyle='white';x.fillRect(0,0,w,h);x.drawImage(c,0,0);
+ const bytes=Uint8Array.from(atob(tmp.toDataURL('image/jpeg',quality).split(',')[1]),s=>s.charCodeAt(0));
+ return {w,h,bytes}
+ });
+ pdf=packPDF(images);info.textContent=images.length+' 面 · '+w+' × '+h+' px · '+Math.ceil(pdf.size/1024)+' KB';save.disabled=false
+ },150)
+}
+function paint(s){
+ const {w,h}=profile(+mode.value),out=s.out;
+ if(out.width!==w||out.height!==h){out.width=w;out.height=h}
+ const ctx=out.getContext('2d'),im=ctx.createImageData(w,h),d=im.data,map=table(s.values);
+ for(let i=0;i<d.length;i+=4){for(let j=0;j<3;j++)d[i+j]=map[s.base[i+j]];d[i+3]=255}
+ ctx.putImageData(im,0,0);ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.roundRect(0,0,w,h,w*.037);ctx.fill();ctx.globalCompositeOperation='source-over';
+ s.sliders.forEach((el,i)=>{el.value=s.values[i];s.nums[i].value=el.value});update()
+}
+function rectify(s,auto=false){
+ const {w,h}=profile(+mode.value);
+ s.base=warp(s.pixels,s.src.width,s.src.height,s.p,w,h);
+ if(auto)s.values=suggest(s.base);
+ paint(s)
+}
+function draw(s){
+ const c=s.canvas,x=c.getContext('2d'),W=c.width,H=c.height;
+ x.drawImage(s.src,0,0,W,H);
+ const scale=W/(c.getBoundingClientRect().width||W);
+ x.beginPath();s.p.forEach(([a,b])=>x.lineTo(a,b));x.closePath();
+ x.lineWidth=3*scale;x.strokeStyle='#ffaf32';x.stroke();
+ x.rect(0,0,W,H);x.fillStyle='rgba(5,18,39,.55)';x.fill('evenodd');
+ for(const [a,b] of s.p){
+ x.beginPath();x.arc(a,b,9*scale,0,7);x.fillStyle='white';x.fill();x.strokeStyle='#165da8';x.stroke()
+ }
+}
+function sync(s){
+ s.canvas.width=s.src.width;s.canvas.height=s.src.height;
+ s.pixels=s.src.getContext('2d').getImageData(0,0,s.src.width,s.src.height).data
+}
+function turn(s,right){
+ const {width:w,height:h}=s.src,c=create(h,w),x=c.getContext('2d');
+ if(right)x.setTransform(0,1,-1,0,h,0);else x.setTransform(0,-1,1,0,0,w);
+ x.drawImage(s.src,0,0);s.src=c;
+ s.p=s.p.map(([a,b])=>right?[h-1-b,a]:[b,w-1-a]);
+ if(right)s.p.unshift(s.p.pop());else s.p.push(s.p.shift());
+ sync(s)
+}
+function locate(s,auto=false){
+ const {width:w,height:h}=s.src,k=Math.min(1,560/Math.max(w,h)),W=Math.max(2,Math.round(k*w)),H=Math.max(2,Math.round(k*h));
+ const x=create(W,H).getContext('2d');x.drawImage(s.src,0,0,W,H);
+ const p=detect(x.getImageData(0,0,W,H).data,W,H);
+ const cardRatio=Math.max(w/h,h/w);
+ // Avoid selecting a portrait or emblem inside a tightly cropped scan.
+ const whole= Math.abs(cardRatio-1.586)<.045 && (!p||Math.abs(p.reduce((t,[x,y],i)=>t+x*p[(i+1)%4][1]-y*p[(i+1)%4][0],0))<1.4*W*H);
+ s.p=p&&!whole?p.map(([a,b])=>[a*(w-1)/(W-1),b*(h-1)/(H-1)]):full(w,h);
+ const [a,b,c,d]=s.p;
+ if(dist(a,b)+dist(c,d)<dist(a,d)+dist(b,c))turn(s,true);else sync(s);
+ s.hint.textContent=(whole?'已按证件比例选取整图。':p?'已定位四角，请核对边缘。':'未确定边缘，已选整图。')+'拖动圆点调整，松开后更新预览。';
+ draw(s);rectify(s,auto)
+}
+function clearSide(s){
+ s.src=s.pixels=s.base=s.p=s.drag=null;
+ s.canvas.width=s.out.width=1;s.el.classList.remove('ready');
+ s.el.querySelector('.empty').hidden=false;
+ s.el.querySelectorAll('.grid,.replace,.remove').forEach(e=>e.hidden=true)
+}
+function mount(name){
+ const el=q('#side').content.firstElementChild.cloneNode(true),find=v=>el.querySelector(v);
+ main.append(el);find('h2').textContent=name;
+ const s={el,canvas:find('.source'),out:find('.result'),sliders:[...el.querySelectorAll('input')],nums:el.querySelectorAll('output'),hint:find('.hint')};
+ find('.replace').onclick=find('.empty').onclick=()=>pick(s);
+ find('.remove').onclick=()=>{epoch++;loading=false;clearSide(s);update();msg.textContent='已移除'+name};
+ find('.auto').onclick=()=>{s.values=suggest(s.base);paint(s)};
+ find('.reset').onclick=()=>{s.values=[0,0,0];paint(s)};
+ find('fieldset').oninput=()=>{s.values=s.sliders.map(v=>+v.value);paint(s)};
+ find('.detect').onclick=()=>locate(s);
+ find('.full').onclick=()=>{s.p=full(s.src.width,s.src.height);s.hint.textContent='已选整图，可拖动四角。';draw(s);rectify(s)};
+ for(const dir of ['left','right'])find('.'+dir).onclick=()=>{turn(s,dir==='right');draw(s);rectify(s)};
+ const stage=find('.stage');
+ function point(e){
+ const r=s.canvas.getBoundingClientRect();
+ return [clamp((e.clientX-r.left)*s.canvas.width/r.width,s.canvas.width-1),clamp((e.clientY-r.top)*s.canvas.height/r.height,s.canvas.height-1)]
+ }
+ stage.onpointerdown=e=>{
+ if(!s.src||s.drag!=null||!e.isPrimary)return;
+ const a=point(e),ds=s.p.map(b=>dist(a,b)),m=Math.min(...ds);
+ if(m>36*s.canvas.width/s.canvas.getBoundingClientRect().width)return;
+ s.drag=ds.indexOf(m);stage.setPointerCapture(e.pointerId);e.preventDefault();update()
+ };
+ stage.onpointermove=e=>{
+ if(s.drag==null||!e.isPrimary)return;
+ const p=s.p.slice();p[s.drag]=point(e);if(valid(p)){s.p=p;draw(s)}
+ };
+ stage.onlostpointercapture=stage.onpointerup=stage.onpointercancel=()=>{
+ if(s.drag!=null){s.drag=null;rectify(s)}
+ };
+ el.ondragover=e=>{e.preventDefault();el.classList.add('over')};
+ el.ondragleave=()=>el.classList.remove('over');
+ el.ondrop=e=>{e.preventDefault();e.stopPropagation();el.classList.remove('over');load([...e.dataTransfer.files],s)};
+ return s
+}
+
+const sides=[mount('人像面'),mount('国徽面')];
+function pick(s){
+ const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=!s;
+ input.onchange=()=>load([...input.files],s);input.click()
+}
+async function decode(file){
+ const img=await createImageBitmap(file);
+ try{
+ const k=Math.min(1,3000/Math.max(img.width,img.height));
+ const w=Math.max(2,Math.round(img.width*k)),h=Math.max(2,Math.round(img.height*k));
+ const c=create(w,h),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);
+ return c
+ }finally{img.close()}
+}
+async function load(files,s){
+ if(!files.length||files.length>2){msg.textContent='请选择一张或两张图片。';return}
+ const ticket=++epoch;loading=true;update();msg.textContent='正在定位证件边缘…';
+ try{
+ const targets=files.length===2?sides:[s||sides.find(t=>!t.src)||sides[0]];
+ const sources=[];for(const f of files)sources.push(await decode(f));
+ if(ticket!==epoch)return;
+ targets.forEach((t,i)=>{
+ clearSide(t);t.src=sources[i];t.el.classList.add('ready');
+ t.el.querySelector('.empty').hidden=true;
+ t.el.querySelectorAll('.grid,.replace,.remove').forEach(e=>e.hidden=false);
+ locate(t,true)
+ });
+ msg.textContent='请核对预览。可拖动四角、旋转或交换位置，打印顺序与页面一致。'
+ }catch(e){if(ticket===epoch)msg.textContent='图片读取或处理失败，请尝试 JPG、PNG 或 WebP 图片。'}
+ finally{if(ticket===epoch){loading=false;update()}}
+}
+q('#both').onclick=()=>pick(null);
+q('#clear').onclick=()=>{epoch++;loading=false;sides.forEach(clearSide);main.append(...sides.map(s=>s.el));msg.textContent='照片已清空。';update()};
+swap.onclick=()=>{main.append(main.firstElementChild);update()};
+mode.onchange=()=>sides.forEach(s=>{if(s.src)rectify(s)});
+go.onclick=()=>window.print();
+save.onclick=()=>{if(!pdf)return;const a=document.createElement('a');a.download='身份证正反面_A4.pdf';const url=URL.createObjectURL(pdf);a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+window.ondragover=e=>e.preventDefault();
+window.ondrop=e=>{e.preventDefault();load([...e.dataTransfer.files])};
+window.onresize=()=>sides.forEach(s=>{if(s.src)draw(s)});
+</script></body></html>
