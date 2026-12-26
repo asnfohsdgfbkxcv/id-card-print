@@ -124,6 +124,13 @@ body header>div:first-child p{flex-basis:100%}
 body #appearance{margin-inline-start:auto;max-width:100%}
 }
 @media print{html,body,canvas{color-scheme:light}}
+
+/* Native file inputs remain in the document, including on iOS home-screen web apps. */
+body :where(.photo-picker){position:relative;display:inline-grid;place-items:center;touch-action:manipulation;cursor:pointer;font:inherit;text-align:center;background:var(--n-paper);color:var(--n-ink);border:var(--n-border);border-radius:var(--n-round);font-size:var(--n-caption);min-height:var(--n-control);padding:var(--n-2) var(--n-3)}
+body .photo-picker:focus-within{outline:var(--n-focus);outline-offset:var(--n-1)}
+body .photo-picker:hover{border-color:var(--n-accent);color:var(--n-accent);background:var(--n-soft)}
+body .photo-picker input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+@media print{.photo-picker{display:none!important}}
 /* NUC:end */</style>
 <link rel="icon" type="image/png" sizes="32x32" href="./nuc26-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./nuc26-180.png">
@@ -135,7 +142,7 @@ body #appearance{margin-inline-start:auto;max-width:100%}
 </head><body>
 <header><div><h1>扫描王子</h1><select id="appearance" aria-label="显示主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select><p><strong id="toolName">身份证正反面打印</strong> · 本机处理，照片不上传</p></div>
 <section class="types" role="group" aria-label="扫描模式"><button id="doc">整页扫描</button><button id="biz">名片</button><button id="identity" aria-pressed="true">身份证</button><button id="bank" aria-pressed="false">银行卡</button></section>
-<button id="both">选择照片</button><button id="swap" disabled>交换上下位置</button><button id="clear">清空</button>
+<label class="photo-picker"><span id="both">选择照片</span><input id="bothInput" type="file" accept="image/*"></label><button id="swap" disabled>交换上下位置</button><button id="clear">清空</button>
 <nav><select id="paper" aria-label="纸张"><option>A3</option><option selected>A4</option><option>A5</option></select><select id="mode" aria-label="输出质量"><option value="300">标准打印 · 300 dpi</option><option value="600">高清打印 · 600 dpi</option><option value="200">小文件 · 200 dpi</option></select>
 <span id="size"></span><button id="go" disabled>打印</button><button id="save" class="primary" disabled>下载 PDF</button></nav>
 <p id="notice" hidden>只需正面时，背面可留空。请勿将安全码（CVV/CVC）或密码印在提交给他人的材料上。</p>
@@ -145,8 +152,8 @@ body #appearance{margin-inline-start:auto;max-width:100%}
 <textarea rows="5" aria-label="可编辑的联系人信息"></textarea><p role="status" id="status"></p><details><summary>识别原文</summary><pre style="white-space:pre-wrap"></pre></details></section>
 <main></main>
 <template id="side">
-<article><div class="row"><h2></h2><button class="replace" hidden>替换照片</button><button class="remove" hidden>移除</button></div>
-<button class="empty">＋ 选择照片或拖到这里</button>
+<article><div class="row"><h2></h2><label class="photo-picker replace" hidden>替换照片<input type="file" accept="image/*"></label><button class="remove" hidden>移除</button></div>
+<label class="photo-picker empty">＋ 选择照片或拖到这里<input type="file" accept="image/*"></label>
 <div class="grid" hidden><div class="editor">
 <div class="stage"><canvas class="source" aria-label="拖动四个角调节裁切范围"></canvas></div>
 <div class="row tools"><button class="left">向左转</button><button class="right">向右转</button><button class="detect">重新识别</button><button class="full">整张原图</button></div>
@@ -385,8 +392,8 @@ function clearSide(s){
 function mount(name){
  const el=q('#side').content.firstElementChild.cloneNode(true),find=v=>el.querySelector(v);
  main.append(el);find('h2').textContent=name;
- const s={el,canvas:find('.source'),out:find('.result'),sliders:[...el.querySelectorAll('input')],nums:el.querySelectorAll('output'),hint:find('.hint')};
- find('.replace').onclick=find('.empty').onclick=()=>pick(s);
+ const s={el,canvas:find('.source'),out:find('.result'),sliders:[...el.querySelectorAll('input[type=range]')],nums:el.querySelectorAll('output'),hint:find('.hint')};
+ bindPicker(find('.replace input'),s);bindPicker(find('.empty input'),s);
  find('.remove').onclick=()=>{epoch++;loading=false;clearSide(s);if(kind==='doc'&&sides.length>1){sides.splice(sides.indexOf(s),1);el.remove();renumber()}if(kind==='biz')resetRead();update();msg.textContent='已移除照片'};
  find('.auto').onclick=()=>{s.values=suggest(s.base);paint(s)};
  find('.reset').onclick=()=>{s.values=[0,0,0];paint(s)};
@@ -426,19 +433,32 @@ function fileName(){
  const side=sides.every(s=>s.src)?'正反面':sides[0].src?(bankMode?'正面':'人像面'):(bankMode?'背面':'国徽面');
  return type+side+'_A4.pdf'
 }
-function pick(s){
- const ticket=epoch;
- const input=document.createElement('input');input.type='file';input.accept='image/*';input.multiple=kind==="doc"||(!s&&isCard());
- input.onchange=()=>{if(ticket===epoch)load([...input.files],s)};input.click()
+function bindPicker(input,s){
+ let ticket=epoch;
+ input.addEventListener('click',()=>{
+  ticket=epoch;input.multiple=kind==='doc'||(!s&&isCard());input.value='';
+ });
+ input.addEventListener('change',()=>{
+  const files=[...input.files];input.value='';
+  if(ticket===epoch&&files.length)load(files,s);
+ });
 }
 async function decode(file,limit=3000){
- const img=await createImageBitmap(file);
+ let img,url;
  try{
- const k=Math.min(1,limit/Math.max(img.width,img.height));
- const w=Math.max(2,Math.round(img.width*k)),h=Math.max(2,Math.round(img.height*k));
- const c=create(w,h),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);
- return c
- }finally{img.close()}
+  if(typeof createImageBitmap==='function')try{img=await createImageBitmap(file)}catch{}
+  if(!img){
+   url=URL.createObjectURL(file);
+   img=await new Promise((resolve,reject)=>{
+    const photo=new Image();photo.onload=()=>resolve(photo);photo.onerror=()=>reject(new Error('Unsupported image format'));photo.src=url;
+   });
+  }
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  const k=Math.min(1,limit/Math.max(iw,ih));
+  const w=Math.max(2,Math.round(iw*k)),h=Math.max(2,Math.round(ih*k));
+  const c=create(w,h),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);
+  return c
+ }finally{if(img&&typeof img.close==='function')img.close();if(url)URL.revokeObjectURL(url)}
 }
 async function load(files,s){
  if(kind==='doc')return loadDocs(files,s);
@@ -459,7 +479,7 @@ async function load(files,s){
  }catch(e){if(ticket===epoch)msg.textContent='图片读取或处理失败，请尝试 JPG、PNG 或 WebP 图片。'}
  finally{if(ticket===epoch){loading=false;update()}}
 }
-q('#both').onclick=()=>pick(null);
+bindPicker(q('#bothInput'),null);
 q('#clear').onclick=()=>{epoch++;loading=false;initialize();msg.textContent='照片已清空。';update()};
 swap.onclick=()=>{main.append(main.firstElementChild);update()};
 mode.onchange=()=>sides.forEach(s=>{if(s.src)rectify(s)});
