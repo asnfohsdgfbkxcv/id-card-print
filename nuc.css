@@ -1,0 +1,26 @@
+@media screen {
+body,body button,body input,body select,body textarea{font-family:var(--n-font)}
+body :focus-visible{outline:var(--n-focus)!important;outline-offset:var(--n-1)}
+body input,body select{accent-color:var(--n-accent)}
+body :is(button,select,a){touch-action:manipulation}
+@media(pointer:coarse){body :is(button:not(.n-base-close),select){min-height:var(--n-control)}}
+body{color:var(--n-ink);background:var(--n-bg)}
+body :is(header,main,footer,#contact){width:calc(100% - var(--n-gutter)*2);max-width:var(--n-max);margin:var(--n-gap) auto}
+header,body article,#contact{background:var(--n-paper);border:var(--n-border);border-radius:var(--n-panel);padding:var(--n-gap);box-shadow:none}
+body h1{font-size:var(--n-title);color:var(--n-ink)}
+body :is(p,.hint,footer,#size,#msg){font-size:var(--n-caption);color:var(--n-muted)}
+body :is(nav,.types,.tools,.row){gap:var(--n-2);flex-wrap:wrap}
+header nav{border-top:var(--n-border);padding-top:var(--n-3);margin-top:var(--n-2)}
+body :is(button,select,textarea){background:var(--n-paper);color:var(--n-ink);border:var(--n-border);border-radius:var(--n-round);font-size:var(--n-caption);min-height:var(--n-control);padding:var(--n-2) var(--n-3)}
+body button:is([aria-pressed=true],.primary),body #save{background:var(--n-fill);color:var(--n-on)}
+body button:not(:disabled):hover{border-color:var(--n-accent);color:var(--n-accent);background:var(--n-soft)}
+body .grid{gap:var(--n-6);margin-top:var(--n-4);grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+body .grid>div{min-width:0}
+body .stage{border-radius:var(--n-round)}
+body .grid>div:last-child{background:var(--n-bg);padding:var(--n-4);border-radius:var(--n-round)}
+.previewTitle{font-size:var(--n-text);margin:0 0 var(--n-3)}
+body .result{background:var(--n-paper)}
+body .empty{background:var(--n-soft);color:var(--n-accent)}
+@media(max-width:839px){body .grid{grid-template-columns:minmax(0,1fr);gap:var(--n-3)}header>div:first-child{width:100%}body header nav{justify-content:flex-start}}
+@media(max-width:599px){body .types{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body .types button{padding-inline:var(--n-1)}body #mode{max-width:70%}body #size{width:100%}}
+}
