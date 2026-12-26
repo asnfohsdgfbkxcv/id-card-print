@@ -14,3 +14,4 @@
 @media(min-width:1200px){:root{--n-gutter:var(--n-8)}}
 @media(min-width:1600px){:root{--n-gutter:var(--n-12)}}
 :root[data-theme=dark],:root:has(body.dark){--n-bg:#101827;--n-paper:#19263a;--n-ink:#f1f6ff;--n-muted:#b4c4da;--n-line:#344760;--n-soft:#213b60;--n-accent:#91bdff;--n-orange:#ffb675;--n-purple:#c5aaff;}
+:root{--n-paper-white:#fff;--n-night:#101827;--n-day:#f1f5fa}
