@@ -24,3 +24,22 @@ body .empty{background:var(--n-soft);color:var(--n-accent)}
 @media(max-width:839px){body .grid{grid-template-columns:minmax(0,1fr);gap:var(--n-3)}header>div:first-child{width:100%}body header nav{justify-content:flex-start}}
 @media(max-width:599px){body .types{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}body .types button{padding-inline:var(--n-1)}body #mode{max-width:70%}body #size{width:100%}}
 }
+@media screen {
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+body header .types{background:var(--n-soft)}
+body header .types button{color:var(--n-ink)}
+body header .types button[aria-pressed=true]{background:var(--n-fill);color:var(--n-on)}
+body #contact,body dialog,body textarea,body #contact textarea{background:var(--n-paper);color:var(--n-ink);border-color:var(--n-line)}
+body #notice{color:var(--n-orange);background:var(--n-soft)}
+body footer a,body summary{color:var(--n-accent)}
+body button:disabled{color:var(--n-muted);background:var(--n-bg);opacity:1}
+body #save:disabled{background:var(--n-soft);color:var(--n-muted)}
+body small,body .hint,body #contact p{color:var(--n-muted)}
+body canvas.result{background:var(--n-paper-white);color-scheme:light}
+body .stage{background:var(--n-night)}
+body header>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:var(--n-2)}
+body header>div:first-child p{flex-basis:100%}
+body #appearance{margin-inline-start:auto;max-width:100%}
+}
+@media print{html,body,canvas{color-scheme:light}}
