@@ -50,3 +50,5 @@ body .photo-picker:focus-within{outline:var(--n-focus);outline-offset:var(--n-1)
 body .photo-picker:hover{border-color:var(--n-accent);color:var(--n-accent);background:var(--n-soft)}
 body .photo-picker input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 @media print{.photo-picker{display:none!important}}
+
+@media screen{body h1.brand-title{display:flex;align-items:center;gap:var(--n-2)}body .brand-title img{display:block;width:var(--n-icon);height:var(--n-icon);border-radius:var(--n-round);flex:none}}

@@ -1,6 +1,6 @@
-# 扫描王子
+# 页匠扫描
 
-[打开扫描王子](https://asnfohsdgfbkxcv.github.io/scan-prince/)
+[打开页匠扫描](https://asnfohsdgfbkxcv.github.io/scan-prince/)
 
 默认进入整页扫描，选择 A3、A4 或 A5，支持横竖混排。每张图片对应一页，按浏览器提供的顺序追加。拖动四角可放大检查并调整透视。请先确认边缘和方向，再下载 PDF 或打开 PDF 打印。默认 300 dpi，可选 200 和 600 dpi。输出精度受原图限制，高分辨率处理需要更多内存。
 

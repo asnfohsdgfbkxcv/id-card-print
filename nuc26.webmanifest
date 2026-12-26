@@ -1,6 +1,6 @@
 {
-  "name": "扫描王子",
-  "short_name": "扫描王子",
+  "name": "页匠扫描",
+  "short_name": "页匠扫描",
   "id": "./",
   "scope": "./",
   "start_url": "./",
@@ -9,19 +9,19 @@
   "background_color": "#f1f5fa",
   "icons": [
     {
-      "src": "./nuc26-192.png",
+      "src": "./yejiang-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./nuc26-512.png",
+      "src": "./yejiang-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./nuc26-mask.png",
+      "src": "./yejiang-mask.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self' blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
-<title>扫描王子</title>
+<title>页匠扫描</title>
 <script>
 (()=>{
  const key="scan-prince.appearance",m=matchMedia("(prefers-color-scheme: dark)"),root=document.documentElement;
@@ -15,6 +15,9 @@
   root.dataset.theme=theme;
   const meta=document.querySelector('meta[name="theme-color"]');
   if(meta)meta.content=getComputedStyle(root).getPropertyValue(theme==="dark"?"--n-night":"--n-day").trim();
+  const icon='./yejiang-'+theme+'.svg';
+  const logo=document.querySelector('#brand-logo'),favicon=document.querySelector('#brand-favicon');
+  if(logo)logo.src=icon;if(favicon)favicon.href=icon;
  }
  apply();
  if(m.addEventListener)m.addEventListener('change',apply);else m.addListener(apply);
@@ -131,16 +134,19 @@ body .photo-picker:focus-within{outline:var(--n-focus);outline-offset:var(--n-1)
 body .photo-picker:hover{border-color:var(--n-accent);color:var(--n-accent);background:var(--n-soft)}
 body .photo-picker input[type=file]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 @media print{.photo-picker{display:none!important}}
+
+@media screen{body h1.brand-title{display:flex;align-items:center;gap:var(--n-2)}body .brand-title img{display:block;width:var(--n-icon);height:var(--n-icon);border-radius:var(--n-round);flex:none}}
 /* NUC:end */</style>
-<link rel="icon" type="image/png" sizes="32x32" href="./nuc26-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./nuc26-180.png">
-<meta name="apple-mobile-web-app-title" content="扫描王子">
+<link rel="icon" type="image/png" sizes="32x32" href="./yejiang-32.png">
+<link id="brand-favicon" rel="icon" type="image/svg+xml" href="./yejiang-light.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./yejiang-180.png">
+<meta name="apple-mobile-web-app-title" content="页匠扫描">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="application-name" content="扫描王子">
+<meta name="application-name" content="页匠扫描">
 <meta name="theme-color" content="#155aca">
 <link rel="manifest" href="./nuc26.webmanifest">
 </head><body>
-<header><div><h1>扫描王子</h1><select id="appearance" aria-label="显示主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select><p><strong id="toolName">身份证正反面打印</strong> · 本机处理，照片不上传</p></div>
+<header><div><h1 class="brand-title"><img id="brand-logo" src="./yejiang-light.svg" alt="" width="36" height="36">页匠扫描</h1><select id="appearance" aria-label="显示主题"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select><p><strong id="toolName">身份证正反面打印</strong> · 本机处理，照片不上传</p></div>
 <section class="types" role="group" aria-label="扫描模式"><button id="doc">整页扫描</button><button id="biz">名片</button><button id="identity" aria-pressed="true">身份证</button><button id="bank" aria-pressed="false">银行卡</button></section>
 <label class="photo-picker"><span id="both">选择照片</span><input id="bothInput" type="file" accept="image/*"></label><button id="swap" disabled>交换上下位置</button><button id="clear">清空</button>
 <nav><select id="paper" aria-label="纸张"><option>A3</option><option selected>A4</option><option>A5</option></select><select id="mode" aria-label="输出质量"><option value="300">标准打印 · 300 dpi</option><option value="600">高清打印 · 600 dpi</option><option value="200">小文件 · 200 dpi</option></select>
