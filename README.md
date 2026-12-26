@@ -1,6 +1,14 @@
-# 图片工具箱
+# 扫描王子
 
-[打开图片工具箱](https://asnfohsdgfbkxcv.github.io/id-card-print/)，也可以下载 `index.html` 在浏览器中使用。图片只在本机处理，不会上传。
+[打开扫描王子](https://asnfohsdgfbkxcv.github.io/scan-prince/)
+
+默认进入整页扫描，选择 A3、A4 或 A5，支持横竖混排。每张图片对应一页，按浏览器提供的顺序追加。拖动四角可放大检查并调整透视。请先确认边缘和方向，再下载 PDF 或打开 PDF 打印。默认 300 dpi，可选 200 和 600 dpi。输出精度受原图限制，高分辨率处理需要更多内存。
+
+## 名片
+
+单张导入，自动识别姓名、联系电话、公司、部门和职务，请核对原文后复制。照片及识别结果只在浏览器内处理。名片识别需要通过 HTTP 或 HTTPS 提供完整项目文件。
+
+本地识别依赖 Tesseract.js 6.0.1、tesseract.js-core 6.0.0 和 @tesseract.js-data 的 chi_sim、eng 4.0.0_best_int 模型（Apache-2.0，见 ocr/tesseract.js-core-LICENSE）。
 
 ## 身份证与银行卡打印
 
